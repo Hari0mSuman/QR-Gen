@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Generator</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+</head>
+
+<body>
+    <div class="container">
+  
+          <h1>QR Code Generator</h1>
+          <p>Generate QR codes for URLs or text</p>
+        <input type="text" id="qrInput" placeholder="Enter text or URL" required>
+        <div class="imgBox">
+            <img src="" alt="" id="qrimg">
+        </div>
+        <button onclick="generateQR()">Generate QR Code</button>
+
+
+    </div>
+    <script>
+        let qrimg = document.getElementById('qrimg');
+        let downloadBtn = document.getElementById('downloadBtn');
+        let qrInput = document.getElementById('qrInput');
+
+        function generateQR() {
+            let qrurl = "https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=" +qrInput.value;
+            qrimg.src = qrurl;
+        }
+      
+    </script>
+</body>
+
+</html>
